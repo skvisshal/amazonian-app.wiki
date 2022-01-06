@@ -1,4 +1,4 @@
-## Components Always Rendered (Header):
+## Header:
 * `Root`
   * `App`
     * `NavBar`

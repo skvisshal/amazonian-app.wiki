@@ -20,15 +20,29 @@ Schema Goes Here
 | column name | data type | details               |
 |-------------|-----------|-----------------------|
 | `id`          | integer   | not null, primary key |
-| `name`        | string    | not null, indexed     |
-| `description` | text      | not null, limit: 255  |
+| `dept_id`     | integer   | not null, primary key |
+| `title`       | string    | not null, indexed     |
+| `description` | text      | not null              |
 | `price`       | float     | not null              |
 | `created_at`  | datetime  | not null              |
 | `updated_at`  | datetime  | not null              |
 
-* index on `name`
-* Products have many `reviews`
-* limit `description` to 255 characters
+* index on `title`
+* `dept_id` references `departments` table
+* Products belongs to `department`
+* Products has many `reviews`
+
+# `departments`
+
+| column name | data type | details               |
+|-------------|-----------|-----------------------|
+| `id`          | integer   | not null, primary key |
+| `title`       | string    | not null, indexed     |
+| `created_at`  | datetime  | not null              |
+| `updated_at`  | datetime  | not null              |
+
+* index on `title`
+* Departments has many `products`
 
 # `reviews`
 
@@ -64,3 +78,35 @@ Schema Goes Here
 * index on `user_id`
 * `product_id` references `products` table
 * `user_id` references `users` table
+
+# `orders`
+
+| column name | data type | details                        |
+|-------------|-----------|--------------------------------|
+| `id`          | integer   | not null, primary key          |
+| `user_id`     | integer   | not null, indexed, foreign key |
+| `created_at`  | datetime  | not null                       |
+| `updated_at`  | datetime  | not null                       |
+
+* index on `id`
+* index on `user_id`
+* `user_id` references `users` table
+* Orders has many `order_items`
+
+# `order_items`
+
+| column name | data type | details                        |
+|-------------|-----------|--------------------------------|
+| `id`          | integer   | not null, primary key          |
+| `product_id`  | integer   | not null, indexed, foreign key |
+| `order_id`     | integer   | not null, indexed, foreign key |
+| `quantity`    | integer   | not null                       |
+| `created_at`  | datetime  | not null                       |
+| `updated_at`  | datetime  | not null                       |
+
+* index on `product_id`
+* index on `user_id`
+* `product_id` references `products` table
+* `order_id` references `orders` table
+* Order_Item belongs to `order`
+

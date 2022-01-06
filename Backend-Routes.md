@@ -29,3 +29,7 @@
 * `POST` `/api/cart_items/:id` - add an item to the cart
 * `PATCH` `/api/cart_items/:id` - update quantity of that item in the cart
 * `DELETE` `/api/cart_items/:id` - remove an item from the cart
+
+## `orders`
+* `GET` `/api/orders` - return all orders
+* `POST` `/api/orders/:id` - add a new order to user

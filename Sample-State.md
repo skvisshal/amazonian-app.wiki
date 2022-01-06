@@ -4,18 +4,18 @@
     users: {
       1: {
         id: 1,
-        email: 'albertoyoungdev@gmail.com',
-        name: 'Alberto Young'
+        email: 'jeffbezos@gmail.com',
+        name: 'Jeff Bezos'
       }
       2: {
         id: 2,
-        email: 'johndoe@gmail.com',
-        name: 'John Doe'
+        email: 'elonmusk@gmail.com',
+        name: 'Elon Musk'
       },
       3: {
         id: 3,
-        email: 'jamesbond007@gmail.com',
-        name: 'James Bond'
+        email: 'billgates@gmail.com',
+        name: 'Bill Gates'
       }
     },
     products: {
